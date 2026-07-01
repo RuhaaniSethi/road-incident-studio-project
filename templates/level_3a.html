@@ -1,0 +1,250 @@
+<html>
+<head>
+     <style>
+          body {
+               background-color: #f9f5ff;
+               font-family: Trebuchet MS, sans-serif;
+               margin: 0;
+               padding: 0;
+          }
+
+          .page-banner {
+               background-color: rgb(220, 195, 243);
+               padding: 25px;
+               margin: 20px;
+               border-radius: 10px;
+               text-align: center;
+          }
+
+          .page-banner p {
+               margin: 8px 0 0 0;
+          }
+
+          .main-panel {
+               display: flex;
+               gap: 30px;
+               margin: 20px;
+          }
+
+          .filter-box {
+               width: 220px;
+               background-color: rgb(220, 195, 243);
+               border-radius: 10px;
+               padding: 20px;
+               flex-shrink: 0;
+          }
+
+          .filter-box h2 {
+               margin-top: 5px;
+               margin-bottom: 15px;
+          }
+
+          .filter-section {
+               margin-bottom: 15px;
+          }
+
+          .filter-section h4 {
+               margin-bottom: 8px;
+               font-size: 13px;
+          }
+
+          .btn-group {
+               display: flex;
+               flex-direction: column;
+               gap: 5px;
+          }
+
+          .filter-btn {
+               width: 100%;
+               padding: 6px 10px;
+               border: 1px solid rgb(160, 110, 200);
+               border-radius: 6px;
+               background-color: white;
+               color: #333;
+               font-size: 12px;
+               cursor: pointer;
+               text-align: left;
+          }
+
+          .filter-btn:hover {
+               background-color: rgb(220, 195, 243);
+          }
+
+          .filter-btn.active {
+               background-color: rgb(160, 110, 200);
+               color: white;
+               font-weight: bold;
+          }
+
+          .reset-btn {
+               width: 100%;
+               padding: 8px;
+               margin-top: 10px;
+               border: none;
+               border-radius: 6px;
+               background-color: rgb(130, 80, 175);
+               color: white;
+               cursor: pointer;
+               font-size: 13px;
+          }
+
+          .reset-btn:hover {
+               background-color: rgb(100, 60, 150);
+          }
+
+          .table-box {
+               flex: 1;
+               background-color: rgb(220, 195, 243);
+               border-radius: 10px;
+               padding: 20px;
+          }
+
+          .table-box h2 {
+               margin-top: 5px;
+               margin-bottom: 15px;
+          }
+
+          .table-wrapper {
+               overflow-x: auto;
+          }
+
+          table {
+               width: 100%;
+               border-collapse: collapse;
+          }
+
+          th {
+               background-color: rgb(182, 138, 223);
+               color: rgb(38, 24, 51);
+               padding: 10px;
+               text-align: left;
+               border: 1px solid rgb(160, 110, 200);
+               font-size: 13px;
+          }
+
+          td {
+               padding: 10px;
+               border: 1px solid rgb(200, 175, 230);
+               background-color: white;
+               font-size: 13px;
+          }
+
+          tr:nth-child(even) td {
+               background-color: rgb(240, 228, 252);
+          }
+     </style>
+</head>
+<body>
+
+     <div class="page-banner">
+          <h2>Climatic Condition Facts</h2>
+          <p>Explore road accident data filtered by atmospheric condition, light condition, and road surface.</p>
+     </div>
+
+     <div class="main-panel">
+
+          <div class="filter-box">
+               <h2>Filters</h2>
+
+               <div class="filter-section">
+                    <h4>Atmospheric Condition</h4>
+                    <div class="btn-group">
+                         <button class="filter-btn" data-filter="atmos" data-value="Clear">Clear</button>
+                         <button class="filter-btn" data-filter="atmos" data-value="Raining">Raining</button>
+                         <button class="filter-btn" data-filter="atmos" data-value="Fog">Fog</button>
+                         <button class="filter-btn" data-filter="atmos" data-value="Snowing">Snowing</button>
+                         <button class="filter-btn" data-filter="atmos" data-value="Smoke">Smoke</button>
+                    </div>
+               </div>
+
+               <div class="filter-section">
+                    <h4>Light Condition</h4>
+                    <div class="btn-group">
+                         <button class="filter-btn" data-filter="light" data-value="Day">Daylight</button>
+                         <button class="filter-btn" data-filter="light" data-value="Dusk/Dawn">Dusk/Dawn</button>
+                         <button class="filter-btn" data-filter="light" data-value="Dark Street lights on">Dark - Street Lights On</button>
+                         <button class="filter-btn" data-filter="light" data-value="Dark No street lights">Dark - No Street Lights</button>
+                    </div>
+               </div>
+
+               <div class="filter-section">
+                    <h4>Road Surface</h4>
+                    <div class="btn-group">
+                         <button class="filter-btn" data-filter="surface" data-value="Dry">Dry</button>
+                         <button class="filter-btn" data-filter="surface" data-value="Wet">Wet</button>
+                         <button class="filter-btn" data-filter="surface" data-value="Icy">Icy</button>
+                         <button class="filter-btn" data-filter="surface" data-value="Muddy">Muddy</button>
+                    </div>
+               </div>
+
+               <button class="reset-btn" onclick="window.location.href='/climaticconditionfacts'">Reset All Filters</button>
+          </div>
+
+          <div class="table-box">
+               <h2>Accident Data</h2>
+               <div class="table-wrapper">
+                    <table>
+                         <thead>
+                              <tr>
+                                   <th>Year</th>
+                                   <th>Accident ID</th>
+                                   <th>Time</th>
+                                   <th>Speed Zone</th>
+                                   <th>Atmospheric Condition</th>
+                                   <th>Light Condition</th>
+                                   <th>Road Surface</th>
+                                   <th>Total Crashes</th>
+                              </tr>
+                         </thead>
+                         <tbody>
+                              {{LEVEL3_ROWS}}
+                         </tbody>
+                    </table>
+               </div>
+          </div>
+
+     </div>
+
+     <script>
+          const active = {
+               atmos: "",
+               light: "",
+               surface: ""
+          };
+
+          (function restoreFromURL() {
+               const params = new URLSearchParams(window.location.search);
+               for (const key of Object.keys(active)) {
+                    const val = params.get(key) || "";
+                    active[key] = val;
+                    if (val) {
+                         document.querySelectorAll(`[data-filter="${key}"]`).forEach(btn => {
+                              if (btn.dataset.value === val) btn.classList.add("active");
+                         });
+                    }
+               }
+          })();
+
+          document.querySelectorAll(".filter-btn").forEach(btn => {
+               btn.addEventListener("click", () => {
+                    const filter = btn.dataset.filter;
+                    const value = btn.dataset.value;
+
+                    if (active[filter] === value) {
+                         active[filter] = "";
+                    } else {
+                         active[filter] = value;
+                    }
+
+                    const params = new URLSearchParams();
+                    for (const [key, val] of Object.entries(active)) {
+                         if (val) params.set(key, val);
+                    }
+
+                    window.location.href = "/climaticconditionfacts" + (params.toString() ? "?" + params.toString() : "");
+               });
+          });
+     </script>
+
+</body>
+</html>

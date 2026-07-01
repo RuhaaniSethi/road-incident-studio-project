@@ -1,0 +1,246 @@
+<html>
+<head>
+     <style>
+     .page-banner {
+          background-color: rgb(220, 195, 243);
+          padding: 20px; margin: 20px;
+          border-radius: 10px; text-align: center;
+     }
+     
+     .main-panel { display: flex; gap: 30px; margin: 20px; }
+
+     .filter-box {
+          width: 220px;
+          height: 1050px;
+          background-color: rgb(220, 195, 243);
+          border-radius: 10px; padding: 20px; flex-shrink: 0;
+     }
+     .filter-box h3 { margin-bottom: 15px; }
+     
+     .filter-section { margin-bottom: 15px; }
+     
+     .filter-section h4 { margin-bottom: 8px; font-size: 13px; }
+
+     .btn-group { display: flex; flex-direction: column; gap: 5px; }
+
+     .filter-btn {
+          width: 100%; padding: 6px 10px;
+          border: 1px solid rgb(160, 110, 200);
+          border-radius: 6px;
+          background-color: white;
+          color: #333;
+          font-size: 12px;
+          cursor: pointer;
+          text-align: left;
+     }
+     .filter-btn:hover { background-color: rgb(220, 195, 243); }
+     
+     .filter-btn.active {
+          background-color: rgb(160, 110, 200);
+          color: white;
+          font-weight: bold;
+     }
+
+     .reset-btn {
+          width: 100%; padding: 8px; margin-top: 10px;
+          border: none; border-radius: 6px;
+          background-color: rgb(130, 80, 175);
+          color: white; cursor: pointer; font-size: 13px;
+     }
+     .reset-btn:hover { background-color: rgb(100, 60, 150); }
+
+     .table-box {
+          flex: 1; background-color: rgb(220, 195, 243);
+          border-radius: 10px; padding: 20px;
+     }
+
+     .table-header {
+          display: flex; justify-content: space-between;
+          align-items: center; margin-bottom: 12px;
+     }
+     .table-header h3 { font-size: 16px; }
+     
+     .record-count { font-size: 13px; color: #555; }
+     
+     .table-wrapper { overflow-x: auto; }
+
+     table { width: 100%; border-collapse: collapse; }
+  
+     th {
+          background-color: rgb(182, 138, 223); padding: 8px;
+          text-align: left; border: 1px solid rgb(160, 110, 200); font-size: 13px;
+     }
+     
+     td {
+          padding: 8px; border: 1px solid rgb(200, 175, 230);
+          background-color: white; font-size: 13px;
+     }
+     
+     tr:nth-child(even) td { background-color: rgb(240, 228, 252); }
+     
+     .pagination_section {
+          display: flex;
+          gap: 5px;
+          margin-top: 15px;
+          justify-content: flex-start;
+     }
+     
+     .pagination_section a {
+          background-color: white;
+          color: rgb(160, 110, 200);
+          border: 2px solid rgb(160, 110, 200);
+          padding: 8px 16px;
+          border-radius: 8px;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: bold;
+     }
+     .page-num {
+          background-color: white;
+          color: rgb(160, 110, 200);
+          border: 2px solid rgb(160, 110, 200);
+          padding: 8px 12px;
+          border-radius: 8px;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: bold;
+     }
+
+     .pagination_section a:hover {
+          background-color: rgb(160, 110, 200);
+          color: white;
+     }
+     </style>
+</head>
+<body>
+     <div class="page-banner">
+          <h2>Persons Facts</h2>
+          <p>Explore road accident data filtered by age group, road user type, and injury level.</p>
+     </div>
+     <!--Filters-->
+     <div class="main-panel">
+          <div class="filter-box">
+          <h2 style="margin-top: 5px;">Filters</h2>
+
+               <div class="filter-section">
+                    <h4>Age Group</h4>
+                    <div class="btn-group">
+                         <button class="filter-btn" data-filter="age_group" data-value="0-4">0-4</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="5-Dec">5-12</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="13-15">13-15</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="16-17">16–17</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="18-21">18–21</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="22-25">22–25</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="26-29">26–29</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="30-39">30–39</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="40-49">40–49</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="50-59">50–59</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="60-64">60–64</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="65-69">65–69</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="70+">70+</button>
+                         <button class="filter-btn" data-filter="age_group" data-value="Unknown">Unknown</button>
+                    </div>
+               </div>
+
+               <div class="filter-section">
+                    <h4>Road User Type</h4>
+                    <div class="btn-group">
+                         <button class="filter-btn" data-filter="road_user_type" data-value="Drivers">Driver</button>
+                         <button class="filter-btn" data-filter="road_user_type" data-value="Passengers">Passenger</button>
+                         <button class="filter-btn" data-filter="road_user_type" data-value="Motorcyclists">Motorcyclist</button>
+                         <button class="filter-btn" data-filter="road_user_type" data-value="Bicyclists">Bicyclist</button>
+                         <button class="filter-btn" data-filter="road_user_type" data-value="Pedestrians">Pedestrian</button>
+                         <button class="filter-btn" data-filter="road_user_type" data-value="Pillion Passengers">Pillion Passenger</button>
+                         <button class="filter-btn" data-filter="road_user_type" data-value="E-scooter Rider">E-scooter Rider</button>
+                         <button class="filter-btn" data-filter="road_user_type" data-value="Not Known">Not Known</button>
+                    </div>
+               </div>
+
+               <div class="filter-section">
+                    <h4>Injury Level</h4>
+                    <div class="btn-group">
+                    <button class="filter-btn" data-filter="injury_level" data-value="Not injured">Not injured</button>
+                    <button class="filter-btn" data-filter="injury_level" data-value="Other injury">Other injury</button>
+                    <button class="filter-btn" data-filter="injury_level" data-value="Serious injury">Serious injury</button>
+                    <button class="filter-btn" data-filter="injury_level" data-value="Fatality">Fatality</button>
+                    </div>
+               </div>
+
+               <button class="reset-btn" onclick="window.location.href='/personsfacts'">Reset All Filters</button>
+          </div>
+
+          <!-- table-->
+          <div class="table-box">
+               <div class="table-header">
+                    <h2 style="margin-top: 5px;">Accident Data</h2>
+               </div>
+          <div class="table-wrapper">
+               <table>
+                    <thead>
+                         <tr>
+                              <th>Accident ID</th>
+                              <th>Age Group</th>
+                              <th>Sex</th>
+                              <th>Road User Type</th>
+                              <th>Injury Level</th>
+                              <th>Helmet / Belt</th>
+                              <th>Ejection Status</th>
+                         </tr>
+                    </thead>
+                    <tbody>
+                         {{TABLE_ROWS}}
+                    </tbody>
+               </table>
+               <!--pagination-->
+               <div class="pagination_section">
+                     <a class="active" href="/personsfacts?page={{PREV_PAGE}}{{FILTER_QS}}">« Previous</a>
+                     <a href="/personsfacts?page={{NEXT_PAGE}}{{FILTER_QS}}">Next »</a>
+               </div>
+     </div>
+
+
+     <script>
+     const active = {
+     age_group:      "",
+     road_user_type: "",
+     injury_level:   ""
+     };
+
+     // On load: read URL and highlight matching buttons
+     (function restoreFromURL() {
+     const params = new URLSearchParams(window.location.search);
+     for (const key of Object.keys(active)) {
+          const val = params.get(key) || "";
+          active[key] = val;
+          if (val) {
+          document.querySelectorAll(`[data-filter="${key}"]`).forEach(btn => {
+               if (btn.dataset.value === val) btn.classList.add("active");
+          });
+          }
+     }
+     })();
+
+     // Click: toggle selection and reload with updated URL
+     document.querySelectorAll(".filter-btn").forEach(btn => {
+     btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          const value  = btn.dataset.value;
+
+          // clicking the already-active button deselects it
+          if (active[filter] === value) {
+          active[filter] = "";
+          } else {
+          active[filter] = value;
+          }
+
+          const params = new URLSearchParams();
+          for (const [key, val] of Object.entries(active)) {
+          if (val) params.set(key, val);
+          }
+
+          window.location.href = "/personsfacts" + (params.toString() ? "?" + params.toString() : "");
+     });
+     });
+     </script> 
+</body>
+</html>

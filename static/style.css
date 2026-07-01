@@ -1,0 +1,143 @@
+body {
+    font-family: Trebuchet MS, sans-serif;
+    margin: 0;
+    background-color: #f7f7f7;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(150, 90, 206);
+    padding: 20px 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 8px 12px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    background-color: rgb(120, 70, 170);
+    border-radius: 4px;
+}
+.nav-home {
+    margin-right: auto; 
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+main {
+    padding: 20px 40px;
+}
+
+h1 {
+    color: rgb(54, 35, 71);
+}
+
+h2 {
+    color: rgb(54, 35, 71);
+}
+
+p { 
+    color: rgb(38, 24, 51);
+}
+
+h4 { 
+    color: rgb(38, 24, 51);
+}
+
+h3 { 
+    color: rgb(38, 24, 51);
+}
+
+table {
+    border-collapse: collapse;
+    width: 80%;
+    background-color: #fff;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #eee;
+}
+
+/* Form container */
+form {
+    background-color: #ffffff;
+    padding: 16px 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    max-width: 400px;
+}
+.form-row {
+    display: flex;
+    gap: 16px;          /* space between the two boxes */
+}
+
+/* Make both labels share the row nicely */
+.form-row label {
+    flex: 1;            /* each label takes half the row */
+}
+
+/* Ensure inputs fill their half */
+.form-row input[type="text"] {
+    width: 100%;
+}
+
+/* Labels and layout */
+form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Text and number inputs */
+form input[type="text"],
+form input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* Change border colour when focused */
+form input[type="text"]:focus,
+form input[type="number"]:focus {
+    border-color: #0077cc;
+    outline: none;
+}
+
+/* Submit button */
+form button[type="submit"] {
+    padding: 8px 16px;
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Hover effect for button */
+form button[type="submit"]:hover {
+    background-color: #005fa3;
+}
+.filter-summary {
+    font-style: italic;
+    margin-top: 10px;
+    color: #555;
+}

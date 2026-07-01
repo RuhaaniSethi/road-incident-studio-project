@@ -1,0 +1,231 @@
+<html>
+<head>
+     <style>
+          body {
+               background-color: #f9f5ff;
+               font-family: Trebuchet MS, sans-serif;
+               margin: 0;
+               padding: 0;
+          }
+
+          .condition-banner {
+               background-color: rgb(220, 195, 243);
+               padding: 30px;
+               margin: 20px;
+               border-radius: 10px;
+               text-align: center;
+          }
+
+          .condition-banner p {
+               margin: 8px 0 0 0;
+               font-size: 0.95em;
+          }
+
+          .condition-buttons {
+               display: flex;
+               gap: 20px;
+               margin: 20px;
+          }
+
+          .condition-btn {
+               padding: 10px 20px;
+               border: none;
+               border-radius: 8px;
+               background-color: rgb(220, 195, 243);
+               font-size: 14px;
+               cursor: pointer;
+               color: rgb(38, 24, 51);
+          }
+
+          .condition-btn.active {
+               background-color: rgb(182, 138, 223);
+               
+          }
+
+          .main-panel {
+               margin: 20px;
+          }
+
+          .right-panel {
+               display: flex;
+               flex-direction: column;
+               gap: 30px;
+          }
+
+          .description-box {
+               background-color: rgb(220, 195, 243);
+               border-radius: 10px;
+               padding: 25px;
+               margin-bottom: 30px;
+          }
+
+          .findings-box {
+               background-color: rgb(220, 195, 243);
+               border-radius: 10px;
+               padding: 25px;
+               margin-bottom: 30px;
+          }
+
+          .finding-item {
+               background-color: rgb(182, 138, 223);
+               border-radius: 6px;
+               padding: 10px 16px;
+               margin-bottom: 10px;
+               font-size: 1em;
+               line-height: 1.5;
+          }
+
+          .table-box {
+               background-color: rgb(220, 195, 243);
+               border-radius: 10px;
+               padding: 25px;
+               margin-bottom: 30px;
+          }
+
+          .condition-section {
+               display: none;
+          }
+
+          .condition-section.active {
+               display: block;
+          }
+
+          table {
+               width: 100%;
+               border-collapse: collapse;
+               margin-top: 10px;
+          }
+
+          th {
+               background-color: rgb(182, 138, 223);
+               padding: 10px;
+               text-align: left;
+               border: 1px solid rgb(160, 110, 200);
+          }
+
+          td {
+               padding: 10px;
+               border: 1px solid rgb(200, 175, 230);
+               background-color: white;
+               font-size: 0.95em;
+          }
+
+          tr:nth-child(even) td {
+               background-color: rgb(240, 228, 252);
+          }
+     </style>
+</head>
+<body>
+
+     <div class="condition-banner">
+          <h2>Climatic Condition Summary</h2>
+          <p>Explore how atmospheric, light, and road surface conditions relate to crash frequency across Victoria.</p>
+     </div>
+
+     <div class="condition-buttons">
+          <button class="condition-btn active" onclick="showCondition('atmospheric', this)"><b>Atmospheric Conditions</b></button>
+          <button class="condition-btn" onclick="showCondition('light', this)"><b>Light Conditions</b></button>
+          <button class="condition-btn" onclick="showCondition('road', this)"><b>Road Surface</b></button>
+     </div>
+
+     <div class="main-panel">
+          <div class="right-panel">
+
+               <!-- ATMOSPHERIC SECTION -->
+               <div class="condition-section active" id="section-atmospheric">
+                    <div class="description-box">
+                         <h3>What are Atmospheric Conditions?</h3>
+                         <p>Atmospheric conditions refer to the weather state at the time of the crash, such as rain, fog, or clear weather. These conditions affect driver visibility and road traction.</p>
+                    </div>
+                    <div class="findings-box">
+                         <h3>Key Findings</h3>
+                         <div class="finding-item">The majority of crashes (150,593) occurred under <b>clear atmospheric conditions</b>.</div>
+                         <div class="finding-item"><b>19,490</b> crashes occurred under unknown conditions, and <strong>18,469</strong> under raining conditions.</div>
+                         <div class="finding-item"><b>Clear weather</b> had significantly more crashes than any other atmospheric condition.</div>
+                    </div>
+                    <div class="table-box">
+                         <h3>Crashes by Atmospheric Condition</h3>
+                         <table>
+                              <thead>
+                                   <tr>
+                                        <th>Atmospheric Condition</th>
+                                        <th>Total Crashes</th>
+                                   </tr>
+                              </thead>
+                              <tbody>
+                                   {{ATMOS_ROWS}}
+                              </tbody>
+                         </table>
+                    </div>
+               </div>
+
+               <!-- LIGHT SECTION -->
+               <div class="condition-section" id="section-light">
+                    <div class="description-box">
+                         <h3>What are Light Conditions?</h3>
+                         <p>Light conditions describe the level of visibility at the time of the crash, such as daylight, dusk, or darkness. Poor lighting can significantly increase crash risk.</p>
+                    </div>
+                    <div class="findings-box">
+                         <h3>Key Findings</h3>
+                         <div class="finding-item">Most crashes (119,030) occurred during daylight hours.</div>
+                         <div class="finding-item">27,023 crashes occurred with dark street lights on — the second highest category.</div>
+                         <div class="finding-item">Dusk and dawn conditions accounted for 15,168 crashes.</div>
+                    </div>
+                    <div class="table-box">
+                         <h3>Crashes by Light Condition</h3>
+                         <table>
+                              <thead>
+                                   <tr>
+                                        <th>Light Condition</th>
+                                        <th>Total Crashes</th>
+                                   </tr>
+                              </thead>
+                              <tbody>
+                                   {{LIGHT_ROWS}}
+                              </tbody>
+                         </table>
+                    </div>
+               </div>
+
+               <!-- ROAD SURFACE SECTION -->
+               <div class="condition-section" id="section-road">
+                    <div class="description-box">
+                         <h3>What are Road Surface Conditions?</h3>
+                         <p>Road surface conditions describe the state of the road at the time of the crash, such as dry, wet, icy or muddy. Wet or icy roads reduce traction and increase stopping distances.</p>
+                    </div>
+                    <div class="findings-box">
+                         <h3>Key Findings</h3>
+                         <div class="finding-item">Dry roads accounted for the most crashes with 150,876 recorded incidents.</div>
+                         <div class="finding-item">Wet roads had 27,754 crashes — significantly fewer but still a major risk factor.</div>
+                         <div class="finding-item">Dry conditions dominate crash counts, likely reflecting their prevalence rather than increased danger.</div>
+                    </div>
+                    <div class="table-box">
+                         <h3>Crashes by Road Surface Condition</h3>
+                         <table>
+                              <thead>
+                                   <tr>
+                                        <th>Road Surface</th>
+                                        <th>Total Crashes</th>
+                                   </tr>
+                              </thead>
+                              <tbody>
+                                   {{SURFACE_ROWS}}
+                              </tbody>
+                         </table>
+                    </div>
+               </div>
+
+          </div>
+     </div>
+
+     <script>
+          function showCondition(condition, btn) {
+               document.querySelectorAll('.condition-btn').forEach(b => b.classList.remove('active'));
+               document.querySelectorAll('.condition-section').forEach(s => s.classList.remove('active'));
+               btn.classList.add('active');
+               document.getElementById('section-' + condition).classList.add('active');
+          }
+     </script>
+
+</body>
+</html>
